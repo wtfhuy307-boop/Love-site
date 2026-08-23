@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #180812 0%,
+                    #080309 45%,
+                    #020103 100%
+                );
+
+            color: white;
+            font-family: Arial, sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+
+            background-image:
+                radial-gradient(circle, rgba(255, 150, 190, 0.7) 1px, transparent 1px),
+                radial-gradient(circle, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+
+            background-size: 90px 90px, 130px 130px;
+
+            animation: starsMove 15s linear infinite;
+        }
+
+        @keyframes starsMove {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-90px);
+            }
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+
+            width: 90%;
+            max-width: 650px;
+
+            text-align: center;
+        }
+
+        .text {
+            min-height: 110px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 10px;
+
+            font-size: clamp(22px, 5vw, 36px);
+            line-height: 1.4;
+
+            text-shadow:
+                0 0 10px rgba(255, 100, 160, 0.7),
+                0 0 30px rgba(255, 50, 130, 0.35);
+
+            opacity: 0;
+
+            transition: opacity 1.5s ease;
+        }
+
+        .show {
+            opacity: 1;
+        }
+
+        /* =========================
+           КРАСИВОЕ РОВНОЕ СЕРДЦЕ
+        ========================= */
+
+        .heart-container {
+            width: 180px;
+            height: 180px;
+
+            margin: 10px auto;
+
+            opacity: 0;
+
+            transform: scale(0.2);
+
+            transition:
+                opacity 1.5s ease,
+                transform 1.8s cubic-bezier(0.17, 0.89, 0.32, 1.25);
+
+            filter:
+                drop-shadow(0 0 12px rgba(255, 70, 130, 0.9))
+                drop-shadow(0 0 35px rgba(255, 40, 120, 0.55));
+        }
+
+        .heart-container.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .heart-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .heart-shape {
+            fill: #ff4d88;
+
+            transform-origin: center;
+
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* =========================
+           ФИНАЛЬНЫЙ ТЕКСТ
+        ========================= */
+
+        .final {
+            font-size: clamp(28px, 7vw, 48px);
+
+            font-weight: bold;
+
+            text-shadow:
+                0 0 10px rgba(255, 100, 160, 0.9),
+                0 0 25px rgba(255, 60, 130, 0.7),
+                0 0 50px rgba(255, 40, 120, 0.35);
+        }
+
+        .hint {
+            margin-top: 15px;
+            font-size: 14px;
+            opacity: 0.25;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stars"></div>
+
+    <div class="content">
+
+        <div id="text" class="text"></div>
+
+        <!-- РОВНОЕ СИММЕТРИЧНОЕ СЕРДЦЕ -->
+
+        <div id="heart" class="heart-container">
+
+            <svg
+                class="heart-svg"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+
+                <path
+                    class="heart-shape"
+                    d="M12 21.35
+                       L10.55 20.03
+                       C5.4 15.36 2 12.28 2 8.5
+                       C2 5.42 4.42 3 7.5 3
+                       C9.24 3 10.91 3.81 12 5.09
+                       C13.09 3.81 14.76 3 16.5 3
+                       C19.58 3 22 5.42 22 8.5
+                       C22 12.28 18.6 15.36 13.45 20.04
+                       Z"
+                />
+
+            </svg>
+
+        </div>
+
+        <div id="final" class="text final"></div>
+
+        <div class="hint">❤️</div>
+
+    </div>
+
+
+    <script>
+
+        const text =
+            document.getElementById("text");
+
+        const heart =
+            document.getElementById("heart");
+
+        const finalText =
+            document.getElementById("final");
+
+
+        function wait(time) {
+
+            return new Promise(resolve => {
+                setTimeout(resolve, time);
+            });
+
+        }
+
+
+        async function showText(message, duration) {
+
+            text.classList.remove("show");
+
+            await wait(700);
+
+            text.textContent = message;
+
+            text.classList.add("show");
+
+            await wait(duration);
+
+        }
+
+
+        async function start() {
+
+            /* Первая фраза */
+
+            await showText(
+                "Мен саған бір нәрсе айтқым келеді…",
+                3500
+            );
+
+
+            text.classList.remove("show");
+
+            await wait(1200);
+
+
+            /* Вторая фраза */
+
+            await showText(
+                "Мені көргенде, бәрін түсінесің…",
+                3500
+            );
+
+
+            text.classList.remove("show");
+
+            await wait(1000);
+
+
+            /* Сердце */
+
+            heart.classList.add("show");
+
+            await wait(3500);
+
+
+            /* Сердце исчезает */
+
+            heart.classList.remove("show");
+
+            await wait(1500);
+
+
+            /* Финальная фраза */
+
+            finalText.textContent =
+                "Айзада, мен сені жақсы көремін ❤️";
+
+            finalText.classList.add("show");
+
+        }
+
+
+        start();
+
+    </script>
+
+</body>
+</html>
